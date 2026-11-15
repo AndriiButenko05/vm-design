@@ -9,6 +9,7 @@ import BaseLayout from '../../components/layout/BaseLayout.astro';
 import ContactSection from '../../components/home/ContactSection.astro';
 import ProjectGrid from '../../components/project/ProjectGrid.astro';
 import Reviews from '../../components/home/Reviews.astro';
+import ProjectVideo from '../../components/project/ProjectVideo.astro';
 import { getProjects, slugOf } from '../../lib/projects';
 import { getServices } from '../../lib/services';
 import { localePath, place, t } from '../../lib/i18n';
@@ -111,6 +112,18 @@ const jsonLd = [
       <ProjectGrid locale={locale} projects={projects} />
     </div>
   </section>
+
+  {
+    hero?.data.video && (
+      <ProjectVideo
+        locale={locale}
+        youtube={hero.data.video.youtube}
+        poster={hero.data.video.poster}
+        title={hero.data.video.title}
+        heading="Visite d’une villa à Nice"
+      />
+    )
+  }
 
   <section class="section on-sand">
     <div class="container">

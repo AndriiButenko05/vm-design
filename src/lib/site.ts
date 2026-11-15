@@ -20,6 +20,9 @@ export const SITE = {
   instagram: '@vm_design__studio',
   instagramUrl: 'https://www.instagram.com/vm_design__studio/',
 
+  youtube: '@vmdesignstudio.marina',
+  youtubeUrl: 'https://www.youtube.com/@vmdesignstudio.marina',
+
   // Картка в Google Maps (Google Business Profile).
   mapsUrl: 'https://maps.google.com/?cid=16466406334144581190',
 
@@ -54,7 +57,7 @@ export const SITE = {
     rea: '',
     pec: '',
   },
-  legalUpdated: '2026-10-08',
+  legalUpdated: '2026-11-15',
 
   formspreeId: FORMSPREE_ID,
   get formAction() {

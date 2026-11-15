@@ -7,6 +7,7 @@ import BeforeAfter from '../../components/project/BeforeAfter.astro';
 import ProjectGallery from '../../components/project/ProjectGallery.astro';
 import ProjectProcess from '../../components/project/ProjectProcess.astro';
 import Drawings from '../../components/project/Drawings.astro';
+import ProjectVideo from '../../components/project/ProjectVideo.astro';
 import ProjectGrid from '../../components/project/ProjectGrid.astro';
 import ContactSection from '../../components/home/ContactSection.astro';
 import { setsForProject } from '../../lib/drawings';
@@ -185,6 +186,8 @@ const jsonLd = [
     {pairs.length > 0 && <BeforeAfter locale={locale} pairs={pairs} />}
 
     {gallery.length > 0 && <ProjectGallery locale={locale} items={gallery} />}
+
+    {d.video && <ProjectVideo locale={locale} youtube={d.video.youtube} poster={d.video.poster} title={d.video.title} />}
 
     {
       renders.length > 0 && (

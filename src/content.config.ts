@@ -75,6 +75,9 @@ const projects = defineCollection({
        */
       heroFit: z.enum(['cover', 'contain']).default('cover'),
 
+      /** Ролик Марини на YouTube: ID, кадр-обкладинка (локально) і назва; плеєр вантажиться лише після кліку. */
+      video: z.object({ youtube: z.string(), poster: image(), title: z.string() }).optional(),
+
       /**
        * Стадія проєкту для блоку «Процес»: built — реалізовано, in-progress —
        * ремонт триває, design — лише проєкт, фото показують об'єкт до робіт.

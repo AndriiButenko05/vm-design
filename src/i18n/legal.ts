@@ -97,6 +97,7 @@ const fr = (): Pack => ({
         p: [
           'Ce site n’utilise pas de cookies de suivi ni de cookies publicitaires ; aucun bandeau de consentement n’est donc nécessaire.',
           'Pour mesurer la fréquentation, nous utilisons Cloudflare Web Analytics, qui ne dépose pas de cookies, ne suit pas les visiteurs d’un site à l’autre et ne fournit que des statistiques agrégées (pages vues, pays, type d’appareil).',
+          'Certaines pages contiennent des vidéos YouTube (Google Ireland Limited). Une vidéo n’est chargée que lorsque vous cliquez sur « Lire la vidéo », en mode de confidentialité renforcée (youtube-nocookie.com) : avant ce clic, le site ne contacte pas YouTube. Après le clic, YouTube peut traiter votre adresse IP et déposer des cookies conformément à sa propre politique de confidentialité (policies.google.com/privacy).',
         ],
       },
       {
@@ -172,6 +173,7 @@ const en = (): Pack => ({
         p: [
           'This site does not use tracking or advertising cookies, so no consent banner is needed.',
           'To measure visits, we use Cloudflare Web Analytics, which sets no cookies, does not track visitors across sites and provides only aggregated statistics (page views, country, device type).',
+          'Some pages contain YouTube videos (Google Ireland Limited). A video is loaded only when you click “Play video”, in privacy-enhanced mode (youtube-nocookie.com): before that click the site does not contact YouTube. After the click, YouTube may process your IP address and set cookies under its own privacy policy (policies.google.com/privacy).',
         ],
       },
       {
@@ -247,6 +249,7 @@ const uk = (): Pack => ({
         p: [
           'Сайт не використовує стежувальних чи рекламних cookies, тому банер згоди не потрібен.',
           'Для підрахунку відвідувань ми використовуємо Cloudflare Web Analytics: він не встановлює cookies, не відстежує відвідувачів на інших сайтах і показує лише загальну статистику (перегляди сторінок, країна, тип пристрою).',
+          'Деякі сторінки містять відео з YouTube (Google Ireland Limited). Відео завантажується лише після натискання «Відтворити відео», у режимі підвищеної конфіденційності (youtube-nocookie.com): до цього сайт не звертається до YouTube. Після натискання YouTube може обробляти вашу IP-адресу та встановлювати cookies згідно з власною політикою конфіденційності (policies.google.com/privacy).',
         ],
       },
       {
@@ -322,6 +325,7 @@ const ru = (): Pack => ({
         p: [
           'Сайт не использует отслеживающих или рекламных cookies, поэтому баннер согласия не нужен.',
           'Для подсчёта посещений мы используем Cloudflare Web Analytics: он не устанавливает cookies, не отслеживает посетителей на других сайтах и показывает только общую статистику (просмотры страниц, страна, тип устройства).',
+          'Некоторые страницы содержат видео с YouTube (Google Ireland Limited). Видео загружается только после нажатия «Воспроизвести видео», в режиме повышенной конфиденциальности (youtube-nocookie.com): до этого сайт не обращается к YouTube. После нажатия YouTube может обрабатывать ваш IP-адрес и устанавливать cookies в соответствии с собственной политикой конфиденциальности (policies.google.com/privacy).',
         ],
       },
       {
@@ -395,6 +399,7 @@ const it = (): Pack => ({
         p: [
           'Questo sito non utilizza cookie di tracciamento né pubblicitari, quindi non è necessario alcun banner di consenso.',
           'Per misurare le visite usiamo Cloudflare Web Analytics, che non imposta cookie, non traccia i visitatori su altri siti e fornisce solo statistiche aggregate (pagine viste, paese, tipo di dispositivo).',
+          'Alcune pagine contengono video di YouTube (Google Ireland Limited). Un video viene caricato solo quando fai clic su «Riproduci il video», in modalità di privacy avanzata (youtube-nocookie.com): prima del clic il sito non contatta YouTube. Dopo il clic, YouTube può trattare il tuo indirizzo IP e impostare cookie secondo la propria informativa sulla privacy (policies.google.com/privacy).',
         ],
       },
       {

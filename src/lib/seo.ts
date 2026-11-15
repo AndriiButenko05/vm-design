@@ -40,7 +40,7 @@ export function siteGraph(site: URL, locale: Locale): Node[] {
       })),
       founder: { '@id': `${home}#maryna` },
       hasMap: SITE.mapsUrl,
-      sameAs: [SITE.instagramUrl, SITE.mapsUrl],
+      sameAs: [SITE.instagramUrl, SITE.youtubeUrl, SITE.mapsUrl],
       ...(SITE.legal.vat ? { vatID: `IT${SITE.legal.vat}` } : {}),
     },
     {
@@ -50,7 +50,7 @@ export function siteGraph(site: URL, locale: Locale): Node[] {
       jobTitle: t(locale, 'site.role'),
       worksFor: { '@id': `${home}#studio` },
       knowsLanguage: ['en', 'fr', 'it', 'uk', 'ru'],
-      sameAs: [SITE.instagramUrl],
+      sameAs: [SITE.instagramUrl, SITE.youtubeUrl],
     },
   ];
 }

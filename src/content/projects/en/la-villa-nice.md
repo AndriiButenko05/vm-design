@@ -24,6 +24,10 @@ coverAlt: "Villa in Nice — the kitchen island with the oak stair and living ro
 coverPosition: "25% 50%"
 coords: { lat: 43.7102, lon: 7.262 }
 featured: true
+video:
+  youtube: "VkIe2sfQnEM"
+  poster: ../../../assets/projects/la-villa-nice/video-villa-tour.jpg
+  title: "Villa Tour in Nice | Luxury Interior Design | French Riviera"
 order: 1
 drawingsPreview: ["007", "008", "003"]
 todo: "Галерея і пари «до/після» — оновлені фото від Марини (жовтень 2026), порядок її нумерації; кімнати не задані, щоб порядок не змінювався. Підписи кадрів — на перевірку Марині. Потрібна площа."
