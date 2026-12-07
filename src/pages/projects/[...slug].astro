@@ -187,7 +187,7 @@ const jsonLd = [
 
     {gallery.length > 0 && <ProjectGallery locale={locale} items={gallery} />}
 
-    {d.video && <ProjectVideo locale={locale} youtube={d.video.youtube} poster={d.video.poster} title={d.video.title} />}
+    {d.videos && <ProjectVideo locale={locale} videos={d.videos} />}
 
     {
       renders.length > 0 && (

@@ -22,8 +22,44 @@ export type Review = {
 export const REVIEWS: { live: boolean; rating: number; count: number; items: Review[] } = {
   live: false,
   rating: 5,
-  count: 24,
+  count: 29,
   items: [
+    {
+      author: 'Andrei K.',
+      rating: 5,
+      lang: 'en',
+      text: 'A highly professional, reliable and attentive team, always up to date with the latest trends. Experienced staff, great attention to detail and excellent customer service. Highly recommended!',
+      translations: {
+        fr: 'Une équipe très professionnelle, fiable et attentive, toujours au fait des dernières tendances. Un personnel expérimenté, un grand souci du détail et un excellent service client. Je recommande vivement !',
+        it: 'Un team molto professionale, affidabile e attento, sempre aggiornato sulle ultime tendenze. Personale esperto, grande cura dei dettagli e un ottimo servizio clienti. Consigliatissimo!',
+        ru: 'Очень профессиональная, надёжная и внимательная команда, всегда в курсе последних тенденций. Опытные специалисты, большое внимание к деталям и отличный сервис. Очень рекомендую!',
+        uk: 'Дуже професійна, надійна й уважна команда, завжди в курсі найновіших тенденцій. Досвідчені фахівці, велика увага до деталей і чудовий сервіс. Щиро рекомендую!',
+      },
+    },
+    {
+      author: 'Valeriia A.',
+      rating: 5,
+      lang: 'it',
+      text: 'Marina ha contribuito alla gestione degli spazi e ha portato a termine l’intero progetto, dalla demolizione alla consegna chiavi in mano. È una professionista estremamente competente. Lavoro rapido e di alta qualità.',
+      translations: {
+        en: 'Marina helped organise the spaces and carried the whole project through, from demolition to turnkey handover. She is an extremely competent professional. Fast, high-quality work.',
+        fr: 'Marina a contribué à l’aménagement des espaces et a mené tout le projet à bien, de la démolition à la livraison clés en main. C’est une professionnelle extrêmement compétente. Un travail rapide et de grande qualité.',
+        ru: 'Марина помогла с организацией пространства и довела весь проект до конца — от демонтажа до сдачи под ключ. Она чрезвычайно компетентный профессионал. Быстрая и качественная работа.',
+        uk: 'Марина допомогла з організацією простору й довела весь проєкт до кінця — від демонтажу до здачі під ключ. Вона надзвичайно компетентна професіоналка. Швидка та якісна робота.',
+      },
+    },
+    {
+      author: 'romantic flowers',
+      rating: 5,
+      lang: 'fr',
+      text: 'Un travail magnifique, réalisé avec beaucoup de goût et de professionnalisme. Un design élégant, raffiné et soigné dans les moindres détails. Je recommande vivement ! ✨',
+      translations: {
+        en: 'Magnificent work, done with great taste and professionalism. An elegant, refined design, cared for down to the smallest detail. I highly recommend! ✨',
+        it: 'Un lavoro magnifico, realizzato con grande gusto e professionalità. Un design elegante, raffinato e curato nei minimi dettagli. Lo consiglio vivamente! ✨',
+        ru: 'Великолепная работа, выполненная с большим вкусом и профессионализмом. Элегантный, изысканный дизайн, продуманный до мельчайших деталей. Очень рекомендую! ✨',
+        uk: 'Чудова робота, виконана з великим смаком і професіоналізмом. Елегантний, вишуканий дизайн, продуманий до найдрібніших деталей. Щиро рекомендую! ✨',
+      },
+    },
     {
       author: 'Jelena',
       rating: 5,

@@ -114,12 +114,10 @@ const jsonLd = [
   </section>
 
   {
-    hero?.data.video && (
+    hero?.data.videos && (
       <ProjectVideo
         locale={locale}
-        youtube={hero.data.video.youtube}
-        poster={hero.data.video.poster}
-        title={hero.data.video.title}
+        videos={hero.data.videos}
         heading="Visite d’une villa à Nice"
       />
     )

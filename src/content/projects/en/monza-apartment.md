@@ -17,6 +17,10 @@ summary: "An apartment in Milan renovated throughout, its bathroom and kitchen t
 heroCaption: "Apartment renovation · Interior design"
 card: "Apartment renovation · Milan, Italy · 2026"
 year: 2026
+videos:
+  - src: "https://media.vmdesignproject.com/monza-small-space.mp4"
+    poster: ../../../assets/projects/monza-apartment/video-monza-small-space.jpg
+    title: "Small space, big change — apartment in Milan"
 cover: ../../../assets/projects/monza-apartment/final/01-galley-kitchen-towards-the-balcony.jpg
 coverAlt: "Apartment in Milan — the galley kitchen towards the balcony"
 coords: { lat: 45.5845, lon: 9.2744 }

@@ -18,6 +18,10 @@ summary: "A beauty salon in central Nice, replanned around styling, manicure and
 heroCaption: "Beauty salon · Interior design & supervision"
 card: "Beauty salon · Central Nice, France · 2026"
 year: 2026
+videos:
+  - src: "https://media.vmdesignproject.com/larimar-before-after.mp4"
+    poster: ../../../assets/projects/larimar-nice/video-larimar-before-after.jpg
+    title: "Larimar Beauty Salon — before and after"
 cover: ../../../assets/projects/larimar-nice/final/05-product-wall-and-a-styling-chair.jpg
 coverAlt: "Larimar Beauty Salon — the product wall and a styling chair"
 coverPosition: "30% 50%"

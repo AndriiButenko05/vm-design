@@ -75,8 +75,17 @@ const projects = defineCollection({
        */
       heroFit: z.enum(['cover', 'contain']).default('cover'),
 
-      /** Ролик Марини на YouTube: ID, кадр-обкладинка (локально) і назва; плеєр вантажиться лише після кліку. */
-      video: z.object({ youtube: z.string(), poster: image(), title: z.string() }).optional(),
+      /**
+       * Ролики Марини: youtube — ID на YouTube, або src — mp4 у нашому R2 (media.vmdesignproject.com);
+       * кадр-обкладинка (локально) і назва. Плеєр вантажиться лише після кліку.
+       */
+      videos: z
+        .array(
+          z
+            .object({ youtube: z.string().optional(), src: z.string().url().optional(), poster: image(), title: z.string() })
+            .refine((v) => !!v.youtube !== !!v.src, 'потрібне рівно одне з youtube або src'),
+        )
+        .optional(),
 
       /**
        * Стадія проєкту для блоку «Процес»: built — реалізовано, in-progress —

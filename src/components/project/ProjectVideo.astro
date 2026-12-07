@@ -1,25 +1,24 @@
 ---
 /**
- * Відео з YouTube без зайвих запитів: до кліку — лише наш кадр-обкладинка, після кліку —
- * плеєр youtube-nocookie.com з автозапуском. Так сторінка не ставить cookies Google,
- * поки людина сама не захоче дивитися (див. політику конфіденційності).
+ * Ролики без зайвих запитів: до кліку — лише наш кадр-обкладинка, після кліку — плеєр.
+ * YouTube вантажиться з youtube-nocookie.com, тож cookies Google з'являються лише коли людина
+ * сама захоче дивитися (див. політику конфіденційності); mp4 з нашого R2 — звичайний <video>.
  */
 import { Picture } from 'astro:assets';
+import ArrowNav from '../ui/ArrowNav.astro';
 import { t, type Locale } from '../../lib/i18n';
 import { SITE } from '../../lib/site';
 
 interface Props {
   locale: Locale;
-  /** ID ролика, напр. VkIe2sfQnEM з https://youtu.be/VkIe2sfQnEM */
-  youtube: string;
-  poster: ImageMetadata;
-  /** Назва ролика на YouTube — для title плеєра. */
-  title: string;
+  /** youtube — ID ролика (VkIe2sfQnEM з https://youtu.be/VkIe2sfQnEM) або src — адреса mp4; title — для плеєра. */
+  videos: { youtube?: string; src?: string; poster: ImageMetadata; title: string }[];
   heading?: string;
 }
 
-const { locale, youtube, poster, title, heading = t(locale, 'video.title') } = Astro.props;
-const headingId = `video-${youtube}`;
+const { locale, videos, heading = t(locale, 'video.title') } = Astro.props;
+const headingId = `video-${Astro.url.pathname.replace(/\W+/g, '-')}`;
+const hasYoutube = videos.some((v) => v.youtube);
 ---
 
 <section class="section video" aria-labelledby={headingId}>
@@ -29,44 +28,96 @@ const headingId = `video-${youtube}`;
       <h2 class="t-h2" id={headingId}>{heading}</h2>
     </header>
 
-    <div class="video__frame" data-video={youtube} data-title={title} data-reveal>
-      <Picture
-        formats={['avif']}
-        fallbackFormat="webp"
-        src={poster}
-        alt=""
-        widths={[640, 960, 1280]}
-        sizes="(max-width: 900px) 92vw, 1200px"
-        loading="lazy"
-      />
-      <button class="video__play" type="button" aria-label={`${t(locale, 'video.play')}: ${title}`}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
-        <span>{t(locale, 'video.play')}</span>
-      </button>
+    <div class="video__carousel" data-carousel data-carousel-swipe data-reveal role="region" aria-roledescription="carousel" aria-label={heading}>
+      {
+        videos.map((v, i) => (
+        <div class="video__frame" data-carousel-slide hidden={i > 0} data-video={v.youtube} data-src={v.src} data-title={v.title}>
+          <Picture
+            formats={['avif']}
+            fallbackFormat="webp"
+            src={v.poster}
+            alt=""
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 900px) 92vw, 1200px"
+            loading="lazy"
+          />
+          <button class="video__play" type="button" aria-label={`${t(locale, 'video.play')}: ${v.title}`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5.5v13l11-6.5z" />
+            </svg>
+            <span>{t(locale, 'video.play')}</span>
+          </button>
+        </div>
+        ))
+      }
+
+      {
+        videos.length > 1 && (
+          <div class="video__bar">
+            <ArrowNav total={videos.length} prevLabel={t(locale, 'video.prev')} nextLabel={t(locale, 'video.next')} />
+          </div>
+        )
+      }
     </div>
 
-    <p class="video__more">
-      <a class="link t-meta" href={SITE.youtubeUrl} rel="me noopener" target="_blank">{t(locale, 'video.channel')} →</a>
-    </p>
+    {
+      hasYoutube && (
+        <p class="video__more">
+          <a class="link t-meta" href={SITE.youtubeUrl} rel="me noopener" target="_blank">
+            {t(locale, 'video.channel')} →
+          </a>
+        </p>
+      )
+    }
   </div>
 </section>
 
 <script>
-  for (const frame of document.querySelectorAll<HTMLElement>('[data-video]')) {
-    frame.querySelector('button')?.addEventListener(
-      'click',
-      () => {
-        const iframe = document.createElement('iframe');
-        iframe.src = `https://www.youtube-nocookie.com/embed/${frame.dataset.video}?autoplay=1&rel=0`;
-        iframe.title = frame.dataset.title ?? '';
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-        iframe.allowFullscreen = true;
-        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-        frame.replaceChildren(iframe);
-        iframe.focus();
-      },
-      { once: true },
-    );
+  import '../../scripts/carousel';
+
+  // Обкладинка кожного запущеного ролика — щоб повернути її, коли людина перемкне на інший.
+  const posters = new WeakMap<HTMLElement, Node[]>();
+
+  const play = (frame: HTMLElement) => {
+    let player: HTMLVideoElement | HTMLIFrameElement;
+    if (frame.dataset.src) {
+      player = Object.assign(document.createElement('video'), {
+        src: frame.dataset.src,
+        controls: true,
+        playsInline: true,
+        autoplay: true,
+      });
+    } else {
+      player = Object.assign(document.createElement('iframe'), {
+        src: `https://www.youtube-nocookie.com/embed/${frame.dataset.video}?autoplay=1&rel=0`,
+        allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
+        allowFullscreen: true,
+        referrerPolicy: 'strict-origin-when-cross-origin',
+      });
+    }
+    player.title = frame.dataset.title ?? '';
+    posters.set(frame, [...frame.childNodes]);
+    frame.replaceChildren(player);
+    player.focus();
+  };
+
+  for (const frame of document.querySelectorAll<HTMLElement>('.video__frame')) {
+    frame.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('.video__play')) play(frame);
+    });
+  }
+
+  // Перемкнули ролик — попередній зупиняємо, повертаючи обкладинку.
+  for (const root of document.querySelectorAll<HTMLElement>('.video__carousel')) {
+    root.addEventListener('carousel:change', () => {
+      for (const frame of root.querySelectorAll<HTMLElement>('.video__frame')) {
+        const poster = posters.get(frame);
+        if (poster) {
+          frame.replaceChildren(...poster);
+          posters.delete(frame);
+        }
+      }
+    });
   }
 </script>
 
@@ -81,14 +132,14 @@ const headingId = `video-${youtube}`;
 
   .video__frame {
     position: relative;
-    max-width: 1200px;
     aspect-ratio: 16 / 9;
     overflow: hidden;
     background: var(--ink-deep);
   }
 
   .video__frame :global(img),
-  .video__frame :global(iframe) {
+  .video__frame :global(iframe),
+  .video__frame :global(video) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -143,6 +194,21 @@ const headingId = `video-${youtube}`;
   .video__play:focus-visible {
     outline: 2px solid var(--bone);
     outline-offset: -6px;
+  }
+
+  .video__frame[hidden] {
+    display: none;
+  }
+
+  .video__bar {
+    display: flex;
+    justify-content: flex-end;
+    padding-block: var(--space-s);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .video__carousel:not([data-carousel-ready]) :global(.arrows) {
+    visibility: hidden;
   }
 
   .video__more {

@@ -161,9 +161,11 @@ const fr: Translation = {
     'contact.workingIn': 'Zones d’intervention',
     'contact.other': 'Autre',
     'video.eyebrow': 'Vidéo',
-    'video.title': 'Visite de la villa',
+    'video.title': 'Le projet en vidéo',
     'video.play': 'Lire la vidéo',
     'video.channel': 'Plus de vidéos sur YouTube',
+    'video.prev': 'Vidéo précédente',
+    'video.next': 'Vidéo suivante',
     'contact.source': 'Comment avez-vous connu VM Design ?',
     'contact.optional': 'facultatif',
     'contact.source.google': 'Recherche Google',
@@ -686,7 +688,7 @@ const fr: Translation = {
 
   projects: {
     'la-villa-nice': {
-      title: 'Villa à Nice',
+      title: 'Rénovation et décoration d’une villa à Nice',
       card: 'Nice, France · 2025 · Rénovation complète d’une villa',
       heroCaption: 'Villa privée · Architecture et design d’intérieur',
       summary:
